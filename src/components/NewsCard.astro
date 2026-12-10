@@ -1,43 +1,48 @@
 
 ---
 interface Props {
+  slug: string;
   titulo: string;
   fecha: string;
+  categoria: string;
   resumen: string;
-  enlace?: string;
-  provisional?: boolean;
 }
 
-const {
-  titulo,
-  fecha,
-  resumen,
-  enlace,
-  provisional = true
-} = Astro.props;
+const { slug, titulo, fecha, categoria, resumen } = Astro.props;
 ---
 
 <article class="noticia">
+  <span class="categoria">{categoria}</span>
   <p class="fecha">{fecha}</p>
   <h2>{titulo}</h2>
   <p class="resumen">{resumen}</p>
-
-  {provisional && <span class="etiqueta">Contenido provisional</span>}
-
-  {enlace && (
-    <a href={enlace}>Leer más &rarr;</a>
-  )}
+  <a href={`/noticias/${slug}`}>Leer más →</a>
 </article>
 
 <style>
   .noticia {
-    padding: 25px;
+    padding: 28px;
     background: white;
-    border-radius: 12px;
     border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .noticia:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .categoria {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #f0eee9;
+    border-radius: 20px;
+    font-size: 12px;
   }
 
   .fecha {
+    margin-top: 20px;
     color: #777;
     font-size: 14px;
   }
@@ -52,17 +57,8 @@ const {
     color: #555;
   }
 
-  .etiqueta {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 6px 10px;
-    background: #f0eee9;
-    border-radius: 5px;
-    font-size: 12px;
-  }
-
   a {
-    display: block;
+    display: inline-block;
     margin-top: 15px;
     color: #222;
     font-weight: bold;

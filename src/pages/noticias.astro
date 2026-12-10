@@ -2,34 +2,17 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import NewsCard from '../components/NewsCard.astro';
-
-const noticias = [
-  {
-    titulo: 'Nuevas fechas de conciertos',
-    fecha: '10 de diciembre de 2026',
-    resumen: 'Descubre las próximas fechas y ciudades de la gira.',
-    provisional: true
-  },
-  {
-    titulo: 'Nuevo lanzamiento musical',
-    fecha: '5 de diciembre de 2026',
-    resumen: 'Conoce las últimas novedades musicales del artista.',
-    provisional: true
-  },
-  {
-    titulo: 'Novedades del artista',
-    fecha: '20 de noviembre de 2026',
-    resumen: 'Todas las noticias sobre sus próximos proyectos.',
-    provisional: true
-  }
-];
+import { noticias } from '../data/noticias.js';
 ---
 
 <Layout>
   <main class="noticias">
     <header>
+      <p class="subtitulo">ÚLTIMAS ACTUALIZACIONES</p>
       <h1>Noticias y novedades</h1>
-      <p>Descubre las últimas noticias y novedades del artista.</p>
+      <p class="descripcion">
+        Descubre las últimas noticias, conciertos y proyectos del artista.
+      </p>
     </header>
 
     <section class="lista-noticias">
@@ -38,7 +21,9 @@ const noticias = [
           <NewsCard {...noticia} />
         ))
       ) : (
-        <p class="vacio">Todavía no hay novedades. ¡Vuelve pronto!</p>
+        <p class="vacio">
+          Todavía no hay novedades. ¡Vuelve pronto!
+        </p>
       )}
     </section>
   </main>
@@ -46,37 +31,46 @@ const noticias = [
 
 <style>
   .noticias {
-    max-width: 1200px;
+    max-width: 1150px;
     margin: 0 auto;
-    padding: 60px 30px;
+    padding: 70px 30px;
     font-family: Arial, sans-serif;
     color: #222;
   }
 
   header {
     text-align: center;
-    margin-bottom: 50px;
+    margin-bottom: 55px;
+  }
+
+  .subtitulo {
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    color: #8b7655;
   }
 
   h1 {
-    font-size: 40px;
+    font-size: 42px;
+    margin: 15px 0;
   }
 
-  header p {
+  .descripcion {
     color: #666;
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .lista-noticias {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
   }
 
   .vacio {
     grid-column: 1 / -1;
     text-align: center;
-    padding: 40px;
+    padding: 50px;
+    color: #666;
   }
 
   @media (max-width: 768px) {
@@ -85,7 +79,7 @@ const noticias = [
     }
 
     h1 {
-      font-size: 30px;
+      font-size: 32px;
     }
   }
 </style>
