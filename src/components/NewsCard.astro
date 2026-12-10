@@ -1,0 +1,75 @@
+
+---
+interface Props {
+  titulo: string;
+  fecha: string;
+  resumen: string;
+  enlace?: string;
+  provisional?: boolean;
+}
+
+const {
+  titulo,
+  fecha,
+  resumen,
+  enlace,
+  provisional = true
+} = Astro.props;
+---
+
+<article class="noticia">
+  <p class="fecha">{fecha}</p>
+  <h2>{titulo}</h2>
+  <p class="resumen">{resumen}</p>
+
+  {provisional && <span class="etiqueta">Contenido provisional</span>}
+
+  {enlace && (
+    <a href={enlace}>Leer más &rarr;</a>
+  )}
+</article>
+
+<style>
+  .noticia {
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e5e5e5;
+  }
+
+  .fecha {
+    color: #777;
+    font-size: 14px;
+  }
+
+  h2 {
+    font-size: 22px;
+    margin: 12px 0;
+  }
+
+  .resumen {
+    line-height: 1.6;
+    color: #555;
+  }
+
+  .etiqueta {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 10px;
+    background: #f0eee9;
+    border-radius: 5px;
+    font-size: 12px;
+  }
+
+  a {
+    display: block;
+    margin-top: 15px;
+    color: #222;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>

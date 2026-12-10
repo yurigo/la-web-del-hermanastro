@@ -1,0 +1,92 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+import NewsCard from '../components/NewsCard.astro';
+
+const noticias = [
+  {
+    titulo: 'Nuevas fechas de conciertos',
+    fecha: '10 de diciembre de 2026',
+    resumen: 'Descubre las próximas fechas y ciudades de la gira.',
+    provisional: true
+  },
+  {
+    titulo: 'Nuevo lanzamiento musical',
+    fecha: '5 de diciembre de 2026',
+    resumen: 'Conoce las últimas novedades musicales del artista.',
+    provisional: true
+  },
+  {
+    titulo: 'Novedades del artista',
+    fecha: '20 de noviembre de 2026',
+    resumen: 'Todas las noticias sobre sus próximos proyectos.',
+    provisional: true
+  }
+];
+---
+
+<Layout>
+  <main class="noticias">
+    <header>
+      <h1>Noticias y novedades</h1>
+      <p>Descubre las últimas noticias y novedades del artista.</p>
+    </header>
+
+    <section class="lista-noticias">
+      {noticias.length > 0 ? (
+        noticias.map((noticia) => (
+          <NewsCard {...noticia} />
+        ))
+      ) : (
+        <p class="vacio">Todavía no hay novedades. ¡Vuelve pronto!</p>
+      )}
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .noticias {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 30px;
+    font-family: Arial, sans-serif;
+    color: #222;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  header p {
+    color: #666;
+    font-size: 18px;
+  }
+
+  .lista-noticias {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+  }
+
+  .vacio {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+  }
+
+  @media (max-width: 768px) {
+    .lista-noticias {
+      grid-template-columns: 1fr;
+    }
+
+    h1 {
+      font-size: 30px;
+    }
+  }
+</style>
+
