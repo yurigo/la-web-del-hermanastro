@@ -3,12 +3,11 @@ import Layout from "../../layouts/Layout.astro";
 import type { Noticia } from "../../types/noticias";
 // import { noticias } from "../../types/noticias.js";
 
-const response = await fetch(
-  "https://raw.githubusercontent.com/yurigo/conciertos/master/noticias.json",
-);
-const noticias = (await response.json()) as Noticia[];
-
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const response = await fetch(
+    "https://raw.githubusercontent.com/yurigo/conciertos/master/noticias.json",
+  );
+  const noticias = (await response.json()) as Noticia[];
   return noticias.map((noticia) => ({
     params: { slug: noticia.slug },
     props: { noticia },
