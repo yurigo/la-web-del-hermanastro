@@ -8,7 +8,20 @@ import AgendaConcierto from "./AgendaConcierto.astro";
   <h2 id="conciertos-titulo">Conciertos</h2>
   <!-- <AgendaConcierto conciertos={conciertos} /> -->
 
-  <div></div>
+  <ul id="agenda"></ul>
+
+  <template id="concierto-template">
+    <li class="concierto">
+      <time data-fecha></time>
+      <div>
+        <strong data-lugar></strong>
+        <span data-localidad></span>
+      </div>
+      <span class="etiqueta" data-ficticio hidden>
+        Fecha ficticia
+      </span>
+    </li>
+  </template>
 
   <p class="archivo">
     <a href="/conciertos-anteriores">Ver conciertos anteriores</a>
@@ -21,13 +34,36 @@ import AgendaConcierto from "./AgendaConcierto.astro";
   );
   const conciertos = await response.json();
 
-  const agenda = document.querySelector("#conciertos > div");
+  const agenda = document.querySelector("#agenda");
+  const template = document.querySelector("#concierto-template");
+
+  // Helper example for formatearFecha
+  function formatearFecha(fecha) {
+    return new Date(fecha).toLocaleDateString("es-ES", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  }
 
   conciertos.forEach((concierto) => {
-    const con = document.createElement("div");
-    con.classList.add("concierto");
-    con.textContent = concierto.nombre;
-    agenda?.appendChild(concierto);
+    const clone = template.content.cloneNode(true);
+
+    const timeEl = clone.querySelector("[data-fecha]");
+    timeEl.setAttribute("datetime", concierto.fecha);
+    timeEl.textContent = formatearFecha(concierto.fecha);
+
+    clone.querySelector("[data-lugar]").textContent = concierto.lugar;
+    clone.querySelector("[data-localidad]").textContent = concierto.localidad;
+
+    const etiquetaEl = clone.querySelector("[data-ficticio]");
+    if (concierto.ficticio) {
+      etiquetaEl.hidden = false;
+    } else {
+      etiquetaEl.remove();
+    }
+
+    agenda.appendChild(clone);
   });
 </script>
 
