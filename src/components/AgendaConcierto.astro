@@ -1,85 +1,92 @@
 ---
-import type { Concierto } from "../types/conciertos";
-import { conciertosProximos, formatearFecha } from "../lib/conciertos";
+import type { Concierto } from '../types/conciertos';
+import { fechaCartel } from '../lib/conciertos';
 
 interface Props {
-  conciertos: Concierto[];
+  concierto?: Concierto;
 }
 
-const { conciertos } = Astro.props;
-
-const proximos = conciertosProximos(conciertos);
-
-const hayFicticios = proximos.some((concierto) => concierto.ficticio);
+const { concierto } = Astro.props;
+const fecha = concierto ? fechaCartel(concierto.fecha) : undefined;
+const detalle = [concierto?.hora, concierto?.formato].filter(Boolean).join(' · ');
 ---
 
-{proximos.length === 0 ? (
-  <p>Ahora mismo no hay conciertos anunciados. ¡Vuelve pronto!</p>
-) : (
-  <>
-    {hayFicticios && (
-      <p>
-        Los conciertos marcados como «Fecha ficticia» son ejemplos y no se
-        celebrarán.
-      </p>
-    )}
-    <ul>
-      {proximos.map((concierto) => (
-        <li>
-          <time datetime={concierto.fecha}>
-            {formatearFecha(concierto.fecha)}
-          </time>
-          <div>
-            <strong>{concierto.lugar}</strong>
-            <span>{concierto.localidad}</span>
-          </div>
-          {concierto.ficticio && <span class="etiqueta">Fecha ficticia</span>}
-        </li>
-      ))}
-    </ul>
-  </>
-)}
+<li class="ficha-concierto">
+  <time class="fecha" data-fecha datetime={concierto?.fecha}>
+    <span class="solo-lectura" data-fecha-completa>{fecha?.completa}</span>
+    <span class="dia" data-dia aria-hidden="true">{fecha?.dia}</span>
+    <span class="mes" data-mes aria-hidden="true">{fecha?.mesAnio}</span>
+  </time>
+  <div class="info">
+    <span class="ciudad" data-localidad>{concierto?.localidad}</span>
+    <strong class="sala" data-lugar>{concierto?.lugar}</strong>
+    <span class="detalle" data-detalle hidden={!detalle}>{detalle}</span>
+    <slot />
+  </div>
+  <span class="etiqueta" data-ficticio hidden={!concierto?.ficticio}>Fecha ficticia</span>
+</li>
 
 <style>
-  ul {
-    list-style: none;
-    margin: 1.5rem 0 0;
-    padding: 0;
-  }
-
-  li {
+  .ficha-concierto {
     display: grid;
-    grid-template-columns: 17rem 1fr auto;
+    grid-template-columns: minmax(4.5rem, 5.5rem) minmax(0, 1fr) auto;
     align-items: center;
-    gap: 0.5rem 1.5rem;
-    padding: 1.25rem 0;
-    border-top: 1px solid #767676;
+    gap: clamp(.85rem, 3vw, 1.65rem);
+    padding: clamp(.85rem, 3vw, 1.35rem);
+    color: #fbf7ff;
+    background: linear-gradient(110deg, #21152f, #12121f 68%);
+    border: 1px solid #6c4a81;
+    border-radius: 1rem;
+    overflow-wrap: anywhere;
   }
 
-  time::first-letter {
-    text-transform: uppercase;
+  .fecha {
+    min-height: 4.65rem;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: .35rem;
+    background: #100d19;
+    border: 1px solid #76578d;
+    border-radius: .65rem;
+    color: #f3cbff;
   }
 
-  time,
-  strong,
-  div span {
-    display: block;
-  }
-
-  strong {
-    font-size: 1.2rem;
-  }
+  .dia { font-size: 2rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .mes { font-size: .73rem; font-weight: bold; text-transform: uppercase; margin-top: .3rem; }
+  .info { min-width: 0; }
+  .ciudad { display: block; color: #89eeef; font-size: .8rem; font-weight: bold; letter-spacing: .1em; text-transform: uppercase; }
+  .sala { display: block; margin-top: .2rem; font-size: clamp(1.05rem, 3vw, 1.45rem); }
+  .detalle { display: block; margin-top: .35rem; font-size: .94rem; color: #d7cbdf; }
 
   .etiqueta {
     justify-self: start;
-    padding: 0.25rem 0.6rem;
-    border: 1px solid currentColor;
-    font-size: 0.875rem;
+    color: #ffe0aa;
+    background: #342330;
+    border: 1px solid #946d61;
+    padding: .34rem .58rem;
+    border-radius: .5rem;
+    font-size: .75rem;
+    font-weight: bold;
   }
 
-  @media (max-width: 640px) {
-    li {
-      grid-template-columns: 1fr;
-    }
+  [hidden] { display: none; }
+
+  .solo-lectura {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 38rem) {
+    .ficha-concierto { grid-template-columns: 4rem minmax(0, 1fr); align-items: start; gap: .55rem .85rem; }
+    .fecha { min-height: 4rem; grid-row: span 2; }
+    .dia { font-size: 1.65rem; }
+    .etiqueta { grid-column: 2; }
+    .mes { font-size: .65rem; }
   }
 </style>
