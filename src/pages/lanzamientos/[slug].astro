@@ -2,9 +2,15 @@
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
-import { lanzamientos } from "../../types/lanzamientos";
 
-export function getStaticPaths() {
+import type { Lanzamiento } from "../../types/lanzamientos";
+// import { lanzamientos } from "../../types/lanzamientos";
+
+export async function getStaticPaths() {
+  const response = await fetch(
+    "https://raw.githubusercontent.com/yurigo/conciertos/master/lanzamientos.json",
+  );
+  const lanzamientos = await response.json();
   return lanzamientos.map((lanzamiento) => ({
     params: { slug: lanzamiento.slug },
     props: { lanzamiento },
